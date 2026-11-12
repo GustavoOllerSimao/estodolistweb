@@ -1,19 +1,22 @@
 from flask import Flask, render_template, request, session, redirect
+from database import consultar_tarefas
 
 app = Flask(__name__)
-app.secret_key = "joaopaulo"
+app.secret_key = "gustavo"                                             
 
 # Dados de acesso do ADMIN
-ADMIN_EMAIL = "jplepinsk@gmail.com"
+ADMIN_EMAIL = "gustavo.oller.senai@gmail.com"
 ADMIN_SENHA = "123456"
 
-@app.route("/") # HomePage- Página Inicial
+@app.route("/")  # HomePage - Página Inicial
 def home():
     if "login" not in session:
         return redirect("/login")
 
     # Usuário logado
-    return render_template("index.html")
+    tarefas = consultar_tarefas()
+    # CORREÇÃO: Alterado de 't=tarefas' para 'tarefas=tarefas' para bater com o seu HTML
+    return render_template("index.html", tarefas=tarefas)
 
 # -----------------------------------------
 # Rota de Login
@@ -39,30 +42,14 @@ def login():
 # Rota Logout
 @app.route("/logout")
 def logout():
-    session.clear() # Apaga a lista sessão
+    session.clear() # Apaga a sessão
     return redirect("/login")
 
-# --------------------------------------
-# Tratamento de erro - Código 404
+
 @app.errorhandler(404)
 def not_found(erro):
     return render_template("erro404.html")
 
-
-
-
-
-
-
-
 if __name__ == "__main__":
     app.run(debug=True, port=5000)
     # host='0.0.0.0' Habilita o IP Público
-
-
-
-
-
-
-
-
