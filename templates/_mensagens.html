@@ -1,0 +1,9 @@
+{% with mensagens = get_flashed_messages() %}
+{% if mensagens %}
+{% for mensagem in mensagens %}
+<div class="alert alert-info">
+    {{ mensagem }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
