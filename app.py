@@ -8,6 +8,7 @@ from database import (
     concluir_tarefa,
     alterar_tarefa,
     apagar_tarefa,
+    reabrir_tarefa,
 )
 
 app = Flask(__name__)
@@ -250,6 +251,13 @@ def editar(idtarefa):
 
     return redirect("/")
 
+@app.route("/reabrir/<int:idTarefa>", methods=["POST"])
+def reabrir(idTarefa):
+    reabrir_tarefa(idTarefa)
+
+    flash("Tarefa reaberta com sucesso!")
+
+    return redirect("/")
 
 # -----------------------------------------
 # Proteger as rotas
